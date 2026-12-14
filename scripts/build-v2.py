@@ -167,6 +167,100 @@ def settings_block(R):
 </section>'''
 
 
+# 各頁「什麼時候用得到」「怎麼用」：寫在說明裡、常見問題前面。字直接寫進 HTML，搜尋讀得到
+USAGE = {
+  "edit": {
+    "uses": [
+      ("發長文前", "段落之間想留空行，貼到翠卻黏成一整塊。先在這裡排，空白行會保留下來。"),
+      ("寫自介或置頂文", "想讓標題或一句話置中、靠右，翠沒有對齊按鈕；這裡選取幾行就能對齊。"),
+      ("一次發好幾則的串文", "每一則分開寫，各自看字數和手機上會在哪裡換行，再一則一則複製。"),
+    ],
+    "steps": [
+      "在「第 1 則」的框裡打字，或按「貼上」把寫好的文字貼進來。",
+      "想置中或靠右，選取那幾行，按上面的「置中」或「靠右」。要加顏文字、分隔線或換英文字體，按「＋顏文字」「＋分隔線」「＋字體」。",
+      "按「預覽」看貼出去的樣子。上面的設定句子裡，點寬度那格可以換成不同手機或電腦；「列表」「點開」分別是串文列表和點開貼文時的樣子。",
+      "一則寫不下，按「＋新增一則」接著寫；每則上方會顯示字數和行數，一則上限 500 字。",
+      "排好按「複製並開脆」，回翠貼上。只要其中一則，按那則的「複製這則串文」。",
+    ],
+  },
+  "kaomoji": {
+    "uses": [
+      ("回留言", "想加點表情，又不想每次都用同一個 emoji。"),
+      ("同一個動作換心情", "例如一樣是揮手，想從開心換成害羞或哭哭。"),
+      ("貼文裡放大型顏文字", "好幾行拼成的圖，貼到翠常常會歪，想先確認手機上的樣子。"),
+    ],
+    "steps": [
+      "從上面的分類挑心情或動物，點一個顏文字，它會出現在上面的小卡。",
+      "按「換臉」只換中間的表情，按「換動作」換手勢，換到喜歡為止。",
+      "常用的按「收藏」，之後在「我的最愛」就找得到。",
+      "只要這一個，點兩下直接複製；要跟其他字一起排，按「加進草稿」，回到排版頁排好再複製。",
+      "大型顏文字在「大型顏文字」分類，按卡片上的「放進排版」，到排版頁切成手機寬度，確認不會換行再貼。",
+    ],
+  },
+  "fonts": {
+    "uses": [
+      ("讓貼文標題醒目", "翠沒有粗體，換成粗體或哥德體的英文，滑過去比較容易被看到。"),
+      ("自介裡的英文名字", "換成草寫、空心或打字機字體，跟一般字區分開來。"),
+      ("劃掉重寫、加小註解", "用刪除線做出「劃掉」的效果，或用上標小字補一句旁白。"),
+    ],
+    "steps": [
+      "在輸入框打英文或數字，下面每一種字體會同時換好。",
+      "點一種字體，它會出現在上面的小卡；點兩下直接複製。",
+      "要跟其他內容一起排，按「加進草稿」。在排版頁也可以直接選取英文，按「＋字體」換。",
+      "hashtag 和想被搜尋到的關鍵字留一般字，因為換過字體的字搜尋找不到。",
+    ],
+  },
+  "dividers": {
+    "uses": [
+      ("長文分段", "內容分成好幾段，用分隔線讓讀的人一眼看出段落在哪裡。"),
+      ("公告、價目表的標題", "用「框・放字」把標題框起來，字數不同也會自動置中。"),
+      ("置頂文統一風格", "每一段用同一條花邊，整篇看起來比較整齊。"),
+    ],
+    "steps": [
+      "從分類挑一條，點一下放到上面的小卡，點兩下直接複製。",
+      "要放字的框和標題線在「框・放字」分類，在卡片的輸入框打字，字會自動置中。",
+      "按「加進草稿」或卡片上的「放進排版」，回到排版頁切成手機寬度，看分隔線會不會折成兩行。",
+      "太長的話，從中間刪掉幾個重複的符號再複製。",
+    ],
+  },
+  "emoji": {
+    "uses": [
+      ("用電腦發文", "電腦鍵盤沒有 emoji 可以挑，在這裡找、複製再貼回翠。"),
+      ("知道要什麼但翻不到", "想要「哭」「貓」「蛋糕」，手機鍵盤要翻很久；這裡打中文就找得到。"),
+      ("想少一點方框", "這裡只收 2023 年以前發表的 emoji，別人手機比較不會顯示成方框。"),
+    ],
+    "steps": [
+      "在搜尋框打中文，例如「哭」「貓」「愛心」，或從分類找。",
+      "點一下看中文名字，點兩下複製。",
+      "常用的按「收藏」，之後在「我的最愛」就找得到。",
+      "要跟顏文字、文字一起排，按「加進草稿」，回到排版頁照翠的寬度看換行。",
+    ],
+  },
+  "symbols": {
+    "uses": [
+      ("想裝飾又不想太花", "符號的顏色跟著文字走，整篇顏色比用彩色 emoji 一致。"),
+      ("排清單、步驟", "用圓圈數字 ①②③、勾叉 ✓✗、箭頭標出順序和重點。"),
+      ("自己拼分隔線或邊框", "線條、點點裝飾分類裡的單一符號，可以自己重複組成花邊。"),
+    ],
+    "steps": [
+      "從分類找，例如愛心、箭頭、圓圈數字。",
+      "點一下看名字，點兩下複製。",
+      "常用的按「收藏」，之後在「我的最愛」就找得到。",
+      "要跟其他內容一起排，按「加進草稿」，回到排版頁一起排。",
+    ],
+  },
+}
+
+
+def usage_html(key):
+    u = USAGE.get(key)
+    if not u:
+        return ""
+    uses = "".join(f"<li><b>{html.escape(a)}</b>：{html.escape(b)}</li>" for a, b in u["uses"])
+    steps = "".join(f"<li>{html.escape(x)}</li>" for x in u["steps"])
+    return f'\n  <h3>什麼時候用得到</h3><ul class="uses">{uses}</ul>\n  <h3>怎麼用</h3><ol class="steps">{steps}</ol>'
+
+
 def guide(p, R):
     # 收在 <details> 裡：畫面上先摺起來，字還是在 HTML 裡，搜尋跟 AI 摘要讀得到
     faq = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in p["faq"])
@@ -178,7 +272,7 @@ def guide(p, R):
 </div>
 <details class="guide" id="guide">
   <summary><span>說明與常見問題</span></summary>
-  <p class="lead">{html.escape(p["guide_lead"])}</p>
+  <p class="lead">{html.escape(p["guide_lead"])}</p>{usage_html(p.get("usage", ""))}
   <div class="qas">{faq}</div>
 </details>
 <p class="foot">原作者：<a href="https://www.threads.com/@space.grapefruit_" rel="noopener">space.grapefruit_</a>（<a href="https://github.com/alanis6v6/threads-ruler/blob/main/LICENSE" rel="noopener">授權條款</a>）<br><a href="{R}feedback/">回報問題或許願</a>・<a href="https://alanis6v6.github.io/#katsuji">iOS App 即將上架</a>・<a href="https://spacegrapefruit.com/coffee/" rel="noopener">請 Lia 喝一杯咖啡</a>・<a href="{R}privacy">隱私權</a></p>'''
@@ -186,6 +280,7 @@ def guide(p, R):
 
 def build_kaomoji(pages):
     p = dict(pages["kaomoji"])
+    p["usage"] = "kaomoji"
     # 舊頁的說明講的是「放進排版」跟大型顏文字，v2 這頁還沒有，換成這頁真的做得到的事
     p["description"] = "免費線上顏文字大全：開心、害羞、哭哭、生氣到貓貓狗狗熊熊兔兔都分好類。點一個就能換臉、換動作，點兩下複製，或加進草稿一起排版，脆（Threads）、LINE、IG 都能貼。"
     p["guide_lead"] = "顏文字依心情和動物分好類。點一個，上面的小卡就換成它：可以換臉（手勢留著、只換中間的表情）、換動作，喜歡就加進草稿，回到排版頁照脆實際的寬度排好再複製；只想要這一個，點兩下就直接複製。"
@@ -286,6 +381,7 @@ def build_emoji():
     groups = [(n, [(e, name, kw) for e, name, kw in items]) for n, items in d["groups"]]
     total = sum(len(i) for _, i in groups)
     guide_p = {
+        "usage": "emoji",
         "guide_title": "脆（Threads）emoji 大全",
         "guide_lead": f"這裡收了 {total} 個 emoji，依表情、人物、動物自然、食物、旅行地點、活動、物品、符號、旗幟分好類，每一個都有中文名字，可以直接打「哭」「貓」「愛心」搜尋。只收 Emoji 15.1 以前（2023 年以前發表）的版本，近兩三年的 iPhone、Android 大多顯示得出來；旗幟在 Windows 電腦上會顯示成兩個英文字母。點一下看名字，點兩下複製；想跟顏文字、分隔線一起排，就加進草稿，回到排版頁照脆實際的寬度看換行。",
         "faq": [
@@ -321,6 +417,7 @@ def build_symbols():
         groups.append((n, items))
     total = sum(len(i) for _, i in groups)
     guide_p = {
+        "usage": "symbols",
         "guide_title": "脆（Threads）特殊符號大全",
         "guide_lead": f"愛心、星星、花、箭頭、括號、圓圈數字、音符、勾叉、線條、貨幣、數學、單位、注音、日文小字……共 {total} 個特殊符號，都是文字符號：會被系統畫成彩色 emoji 的那幾個，這裡都加了「用文字樣式顯示」的標記，貼到脆、IG、LINE 會跟著文字的顏色，排起來比較乾淨。點一下看名字，點兩下複製，也可以加進草稿，回到排版頁照脆的寬度一起排。",
         "faq": [
@@ -340,6 +437,7 @@ def build_symbols():
 
 def build_fonts(pages):
     p = dict(pages["fonts"])
+    p["usage"] = "fonts"
     sample = "Good night, 2026!"
     js = ("global.window={};require('./core.js');require('./v2/fonts-extra.js');"
           "const C=window.TRCore,X=window.TRFontsExtra,t=" + json.dumps(sample) + ";"
@@ -423,6 +521,7 @@ def tool_index():
 
 def build_edit():
     guide_p = {
+        "usage": "edit",
         "guide_title": "脆（Threads）排版預覽工具",
         "guide_lead": "在脆發文時，空白行常常被吃掉、半形空白會消失，想置中也沒有按鈕。翠排版尺照脆網頁版和 iPhone App 實際量到的寬度，讓你一邊打字一邊看到貼出去的樣子：換行、空白行、置中、靠右、英文特殊字體、顏文字、分隔線都能先排好，按複製再回脆貼上。電腦和手機都能用，草稿只存在你自己的瀏覽器。",
         "faq": index_ld()[0],
@@ -520,6 +619,7 @@ def big_cards(src):
 
 def build_dividers(pages):
     p = dict(pages["dividers"])
+    p["usage"] = "dividers"
     js = "global.window={};require('./dividers.js');process.stdout.write(JSON.stringify(window.TRDividers.lines))"
     lines = json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
     groups = [(n, [(l, n + "分隔線", []) for l in items]) for n, items in lines]
