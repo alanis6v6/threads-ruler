@@ -195,3 +195,6 @@ html:not(:lang(zh)) .toolidx .ti-lab i{display:none}   /* 其他語言上一個�
   .toolidx{display:none}   /* 手機下面有一排分頁可以換工具 */
 }
 .settings + .toolidx{border-top:0}
+.guide ul,.guide ol{margin:0 0 8px;padding-left:1.4em;line-height:1.75}
+.guide li{margin:0 0 4px}
+.guide li b{color:var(--ink);font-weight:600}
